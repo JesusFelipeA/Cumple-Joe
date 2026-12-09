@@ -1,0 +1,3482 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0626" />
+    <title>¡Feliz cumpleaños, Joely!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka:wght@600;700&family=Barlow:ital,wght@0,500;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --amarillo: #ffd200;
+        --azul: #0a1a44;
+        --azul2: #1c3a99;
+        --morado: #9b5de5;
+        --lila: #c8a2ff;
+        --rosa: #ff7ac6;
+        --texto: #fff;
+        --bebas: "Bebas Neue", Impact, sans-serif;
+        --redonda: "Fredoka", system-ui, sans-serif;
+        --barlow: "Barlow", system-ui, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        background: linear-gradient(
+          180deg,
+          #05031a 0%,
+          #120a3d 25%,
+          #0d1d57 40%
+        );
+        color: var(--texto);
+        font-family: var(--barlow);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      /* Estadio */
+      .cancha {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: 40vh;
+        z-index: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          180deg,
+          #1e7a3a 0 7vh,
+          #23893f 7vh 14vh
+        );
+      }
+      .cancha::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(255, 255, 255, 0.2),
+          transparent 70%
+        );
+      }
+      .cancha::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        top: 0;
+        height: 26vh;
+        border: 3px solid rgba(255, 255, 255, 0.55);
+        border-top: 0;
+      }
+      .oscuro {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #3b1263 0%,
+          #1d0833 45%,
+          #0b0314 100%
+        );
+      }
+      .reflector {
+        position: fixed;
+        top: -8vh;
+        width: 34vmax;
+        height: 34vmax;
+        z-index: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 240, 0.9) 0%,
+          rgba(255, 250, 200, 0.25) 18%,
+          transparent 55%
+        );
+      }
+      .rf1 {
+        left: -10vmax;
+      }
+      .rf2 {
+        right: -10vmax;
+      }
+      /* Haces de luz morados (los de concierto) */
+      .haz {
+        position: fixed;
+        top: -10vh;
+        width: 60vmax;
+        height: 130vh;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        filter: blur(8px);
+        transform-origin: 50% 0;
+        background: linear-gradient(
+          180deg,
+          rgba(200, 160, 255, 0.6),
+          rgba(155, 93, 229, 0.12) 60%,
+          transparent
+        );
+        clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+      }
+      .h1 {
+        left: -22vmax;
+      }
+      .h2 {
+        right: -22vmax;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 140, 210, 0.55),
+          rgba(255, 122, 198, 0.1) 60%,
+          transparent
+        );
+      }
+      #gradas,
+      #frente {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #gradas {
+        z-index: 1;
+      }
+      #frente {
+        z-index: 6;
+      }
+      #globos {
+        position: fixed;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .globo {
+        position: absolute;
+        width: 54px;
+        height: 82px;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .escena {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem 1.4rem;
+        visibility: hidden;
+        opacity: 0;
+      }
+      .nombre {
+        font-family: var(--redonda);
+        font-weight: 700;
+        font-size: clamp(4rem, 20vw, 8.5rem);
+        line-height: 1;
+        margin: 0.2rem 0;
+      }
+      .nombre .letra {
+        text-shadow:
+          0 0 18px currentColor,
+          0 4px 0 rgba(0, 0, 0, 0.45);
+      }
+      .grande {
+        font-family: var(--bebas);
+        font-size: clamp(3.4rem, 16vw, 7.5rem);
+        line-height: 0.92;
+        color: var(--amarillo);
+        text-shadow:
+          0 4px 0 #6d2fa8,
+          0 0 30px rgba(255, 210, 0, 0.55);
+      }
+      .medio {
+        font-family: var(--bebas);
+        font-size: clamp(2rem, 8.5vw, 3.4rem);
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+      }
+      .chico {
+        font-family: var(--bebas);
+        font-size: 1.2rem;
+        letter-spacing: 0.3em;
+        color: var(--lila);
+      }
+      .frase {
+        font-weight: 600;
+        font-style: italic;
+        font-size: clamp(1.1rem, 4.4vw, 1.5rem);
+        line-height: 1.3;
+        max-width: 26ch;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      }
+      .ayuda {
+        font-weight: 700;
+        font-size: 0.7rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-top: 0.8rem;
+        min-height: 1em;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+      }
+      .palabra {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .letra {
+        display: inline-block;
+      }
+      .btn {
+        margin-top: 1.6rem;
+        cursor: pointer;
+        font-family: var(--bebas);
+        letter-spacing: 0.12em;
+        font-size: 1.35rem;
+        color: #fff;
+        padding: 0.75rem 2.4rem;
+        border: none;
+        border-radius: 12px;
+        white-space: nowrap;
+        background: linear-gradient(135deg, #b77bff, #7b2ff7);
+        box-shadow:
+          0 6px 0 #ffc400,
+          0 0 30px rgba(155, 93, 229, 0.55);
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+      }
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #ffc400;
+      }
+      .btn-sec {
+        background: var(--azul2);
+        box-shadow: 0 6px 0 #061030;
+      }
+      .btn-mini {
+        font-size: 1rem;
+        padding: 0.55rem 1.2rem;
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+        margin-top: 0.8rem;
+      }
+      .btn-mini svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+      }
+
+      /* Marcador */
+      .marcador {
+        background: #060b1c;
+        border: 3px solid #3a2a7a;
+        border-radius: 12px;
+        padding: 0.7rem 1rem 0.9rem;
+        margin-bottom: 1.2rem;
+        width: min(360px, 90vw);
+        box-shadow:
+          0 0 0 3px #0a1230,
+          0 20px 40px rgba(0, 0, 0, 0.6),
+          0 0 30px rgba(155, 93, 229, 0.35);
+      }
+      .ticker {
+        overflow: hidden;
+        white-space: nowrap;
+        font-family: var(--bebas);
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        color: var(--lila);
+        text-shadow: 0 0 8px var(--morado);
+        border-bottom: 1px dashed #3a2a7a;
+        padding-bottom: 0.4rem;
+        margin-bottom: 0.6rem;
+      }
+      .ticker span {
+        display: inline-block;
+      }
+      .equipos {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .equipo {
+        font-family: var(--bebas);
+        font-size: 1.25rem;
+        letter-spacing: 0.08em;
+        line-height: 1;
+      }
+      .equipo.a {
+        color: var(--amarillo);
+        text-shadow: 0 0 10px rgba(255, 210, 0, 0.7);
+      }
+      .equipo.b {
+        color: var(--lila);
+      }
+      .goles {
+        display: flex;
+        gap: 0.3rem;
+        font-family: var(--bebas);
+        font-size: 2.6rem;
+        line-height: 1;
+      }
+      .goles b {
+        display: inline-block;
+        width: 2.6rem;
+        background: #111a36;
+        border-radius: 6px;
+        color: #ffe25a;
+        text-shadow: 0 0 12px #ffcc00;
+        font-weight: 400;
+      }
+      .goles i {
+        font-style: normal;
+        color: #556;
+      }
+
+      /* Pastel */
+      .pastel {
+        width: min(290px, 74vw);
+        height: auto;
+        overflow: visible;
+        margin: 0.8rem 0 0.4rem;
+      }
+      .vela-hit {
+        fill: transparent;
+        cursor: pointer;
+      }
+      .llama {
+        filter: drop-shadow(0 0 6px #ffb347)
+          drop-shadow(0 0 14px rgba(255, 180, 70, 0.7));
+      }
+
+      /* Penales */
+      #esPenales {
+        justify-content: flex-start;
+        padding-top: 4vh;
+      }
+      .zona-penal {
+        position: absolute;
+        inset: 0;
+        touch-action: none;
+      }
+      .porteria {
+        position: absolute;
+        left: 50%;
+        top: 22vh;
+        width: min(330px, 86vw);
+        transform: translateX(-50%);
+        overflow: visible;
+      }
+      .balon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 58px;
+        height: 58px;
+        margin: -29px 0 0 -29px;
+        filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.45));
+      }
+      .sombra-balon {
+        position: absolute;
+        width: 50px;
+        height: 12px;
+        margin-left: -25px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.35);
+      }
+      .gol-texto {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 46vh;
+        font-family: var(--bebas);
+        font-size: clamp(5rem, 26vw, 11rem);
+        color: var(--amarillo);
+        opacity: 0;
+        text-shadow:
+          0 6px 0 #6d2fa8,
+          0 0 50px rgba(255, 210, 0, 0.8);
+        pointer-events: none;
+        line-height: 1;
+      }
+      .aviso {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50vh;
+        font-family: var(--bebas);
+        font-size: clamp(2.4rem, 11vw, 4rem);
+        opacity: 0;
+        pointer-events: none;
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+      }
+      .contador-goles {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+      .contador-goles span {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        display: grid;
+        place-items: center;
+      }
+      .contador-goles span.si {
+        background: var(--amarillo);
+        border-color: var(--amarillo);
+        box-shadow: 0 0 12px var(--amarillo);
+      }
+      .contador-goles span svg {
+        width: 16px;
+        height: 16px;
+        opacity: 0;
+      }
+      .contador-goles span.si svg {
+        opacity: 1;
+      }
+      #esPenales .pie {
+        position: absolute;
+        bottom: 4vh;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+      }
+      #esPenales .pie .btn {
+        pointer-events: auto;
+      }
+      #mensajeGol {
+        min-height: 2.6em;
+      }
+
+      /* Estadio morado */
+      #mar {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #esMar .textos {
+        position: absolute;
+        top: 12vh;
+        left: 0;
+        right: 0;
+        padding: 0 1.4rem;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .ipurple {
+        font-family: var(--redonda);
+        font-weight: 700;
+        font-size: clamp(2.4rem, 11vw, 4.6rem);
+        line-height: 1.05;
+        opacity: 0;
+        text-shadow:
+          0 0 20px var(--morado),
+          0 0 50px var(--morado),
+          0 0 90px rgba(155, 93, 229, 0.6);
+      }
+      .barra {
+        width: min(220px, 60vw);
+        height: 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.18);
+        margin-top: 1rem;
+        overflow: hidden;
+      }
+      .barra div {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--morado), var(--lila));
+        box-shadow: 0 0 10px var(--lila);
+      }
+      #esMar .abajo {
+        position: absolute;
+        bottom: 5vh;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+      }
+      #esMar .abajo .btn {
+        pointer-events: auto;
+      }
+
+      /* 7 cartas */
+      .mazo {
+        display: grid;
+        grid-template-columns: repeat(4, min(76px, 20vw));
+        gap: 0.7rem;
+        justify-content: center;
+        margin: 1.2rem 0 1rem;
+        perspective: 900px;
+      }
+      .mazo .fila2 {
+        grid-column: span 4;
+        display: flex;
+        justify-content: center;
+        gap: 0.7rem;
+      }
+      .carta {
+        position: relative;
+        width: min(76px, 20vw);
+        aspect-ratio: 3 / 4.2;
+        cursor: pointer;
+        transform-style: preserve-3d;
+      }
+      .carta .cara {
+        position: absolute;
+        inset: 0;
+        border-radius: 10px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .carta .dorso {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      .carta.m .dorso {
+        background: linear-gradient(150deg, #7b2ff7, #3b1263);
+        border: 2px solid var(--lila);
+      }
+      .carta.a .dorso {
+        background: linear-gradient(150deg, #ffd200, #e3a800);
+        border: 2px solid var(--azul2);
+      }
+      .carta .dorso svg {
+        width: 46%;
+      }
+      .carta.m .dorso svg {
+        fill: rgba(255, 255, 255, 0.9);
+        filter: drop-shadow(0 0 6px var(--lila));
+      }
+      .carta.a .dorso svg {
+        fill: var(--azul);
+      }
+      .carta .dorso span {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        font-family: var(--bebas);
+        font-size: 1rem;
+      }
+      .carta.a .dorso span {
+        color: var(--azul);
+      }
+      .carta .frente {
+        background: linear-gradient(160deg, #fff, #f1e8ff);
+        color: #2a1660;
+        transform: rotateY(180deg);
+        padding: 0.4rem;
+        font-family: var(--redonda);
+        font-weight: 600;
+        font-size: clamp(0.7rem, 2.8vw, 0.85rem);
+        line-height: 1.15;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+      .carta .frente b {
+        display: block;
+        font-family: var(--bebas);
+        font-size: 1.8em;
+        font-weight: 400;
+        color: var(--morado);
+      }
+      .carta.a .frente b {
+        color: #d9a400;
+      }
+      #deseo {
+        min-height: 4em;
+      }
+
+      /* Trofeo */
+      .trofeo {
+        width: min(190px, 50vw);
+        height: auto;
+        overflow: visible;
+        cursor: pointer;
+        touch-action: none;
+      }
+      .rayos {
+        position: fixed;
+        left: 50%;
+        top: 40%;
+        width: 220vmax;
+        height: 220vmax;
+        margin: -110vmax 0 0 -110vmax;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 220, 80, 0.2) 0deg 7deg,
+          rgba(155, 93, 229, 0.15) 7deg 14deg,
+          transparent 14deg 22deg
+        );
+        -webkit-mask: radial-gradient(circle, #000 0%, transparent 30%);
+        mask: radial-gradient(circle, #000 0%, transparent 30%);
+      }
+      .firma {
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.3rem;
+        margin-top: 0.5rem;
+      }
+      .ui {
+        position: fixed;
+        z-index: 7;
+        bottom: 1rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        cursor: pointer;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .ui svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #btnPantalla {
+        left: 1rem;
+      }
+      /* Destello que late con la música */
+      .pulso {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          rgba(200, 160, 255, 0.45),
+          rgba(255, 122, 198, 0.12) 45%,
+          transparent 75%
+        );
+        mix-blend-mode: screen;
+      }
+
+      /* Reproductor */
+      .reproductor {
+        position: fixed;
+        z-index: 7;
+        right: 1rem;
+        bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.35rem 0.45rem 0.35rem 0.35rem;
+        border-radius: 999px;
+        background: rgba(10, 6, 38, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .disco {
+        width: 36px;
+        height: 36px;
+        flex: none;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #ffd200 0 17%, #0d0d14 18% 22%, transparent 23%),
+          repeating-radial-gradient(circle, #15151f 0 2px, #22222e 2px 3px),
+          #111;
+        box-shadow:
+          0 0 0 2px #9b5de5,
+          0 0 14px rgba(155, 93, 229, 0.6);
+      }
+      .pista {
+        display: flex;
+        flex-direction: column;
+        min-width: 84px;
+        line-height: 1.05;
+      }
+      .pista b {
+        font-family: var(--bebas);
+        font-weight: 400;
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        color: var(--amarillo);
+      }
+      .pista small {
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: var(--lila);
+      }
+      .progreso {
+        position: relative;
+        height: 14px;
+        margin-top: 2px;
+        cursor: pointer;
+        touch-action: none;
+      }
+      .progreso::before,
+      .progreso div {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        height: 3px;
+        border-radius: 3px;
+      }
+      .progreso::before {
+        right: 0;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .progreso div {
+        width: 0;
+        background: linear-gradient(90deg, var(--morado), var(--amarillo));
+        box-shadow: 0 0 6px var(--lila);
+      }
+      .eq {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 18px;
+      }
+      .eq i {
+        width: 3px;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(0deg, var(--morado), var(--amarillo));
+        transform-origin: 50% 100%;
+        transform: scaleY(0.15);
+      }
+      .rbtn {
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        display: grid;
+        place-items: center;
+      }
+      .rbtn:active {
+        transform: scale(0.9);
+      }
+      .rbtn svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rbtn .relleno {
+        fill: currentColor;
+        stroke: none;
+      }
+      #btnPlay .ic-play,
+      #btnPlay.pausado .ic-pausa {
+        display: none;
+      }
+      #btnPlay.pausado .ic-play {
+        display: block;
+      }
+      @media (max-width: 380px) {
+        .pista {
+          min-width: 64px;
+        }
+        .eq {
+          display: none;
+        }
+      }
+
+      /* Aviso flotante (ahora suena…) */
+      .toast {
+        position: fixed;
+        z-index: 9;
+        left: 50%;
+        top: 1rem;
+        transform: translateX(-50%);
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        background: rgba(10, 6, 38, 0.75);
+        border: 1px solid rgba(200, 162, 255, 0.5);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 0 20px rgba(155, 93, 229, 0.45);
+      }
+
+      /* Progreso de escenas */
+      .pasos {
+        position: fixed;
+        z-index: 7;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        gap: 6px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .pasos i {
+        width: 8px;
+        height: 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.25);
+        transition:
+          width 0.4s,
+          background 0.4s;
+      }
+      .pasos i.hecho {
+        background: var(--lila);
+      }
+      .pasos i.actual {
+        width: 22px;
+        background: var(--amarillo);
+        box-shadow: 0 0 8px var(--amarillo);
+      }
+
+      /* Mira del penal */
+      .mira {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0;
+        overflow: visible;
+      }
+      #introNombre .letra {
+        cursor: pointer;
+      }
+
+      /* Cartas con foto */
+      .carta .frente.foto {
+        padding: 0;
+        overflow: hidden;
+        background: #1a0c3a;
+        border: 2px solid #fff;
+      }
+      .carta .frente.foto > img,
+      .carta .frente.foto > video,
+      .carta .frente.foto > canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .carta .frente .etiqueta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0.9rem 0.15rem 0.25rem;
+        background: linear-gradient(transparent, rgba(30, 10, 70, 0.92));
+        color: #fff;
+        font-size: clamp(0.6rem, 2.5vw, 0.75rem);
+      }
+      .carta .frente .num {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--amarillo);
+        color: var(--azul);
+        font-family: var(--bebas);
+        font-size: 0.85rem;
+        display: grid;
+        place-items: center;
+      }
+      .carta .frente .play {
+        position: absolute;
+        left: 50%;
+        top: 42%;
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        border-radius: 50%;
+        background: rgba(155, 93, 229, 0.85);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 12px var(--lila);
+      }
+      .carta .frente .play svg {
+        width: 12px;
+        fill: #fff;
+        margin-left: 2px;
+      }
+
+      /* Visor de fotos (polaroid) */
+      .visor {
+        position: fixed;
+        inset: 0;
+        z-index: 8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(8, 3, 25, 0.82);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        visibility: hidden;
+        opacity: 0;
+        touch-action: none;
+      }
+      .polaroid {
+        background: #fff;
+        padding: 10px 10px 0;
+        border-radius: 6px;
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.6),
+          0 0 40px rgba(155, 93, 229, 0.45);
+        max-width: 92vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .marco {
+        display: grid;
+        place-items: center;
+        background: #111;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .marco img,
+      .marco video,
+      .marco canvas {
+        display: block;
+        max-width: min(86vw, 560px);
+        max-height: 60vh;
+        width: auto;
+        height: auto;
+      }
+      .polaroid figcaption {
+        color: #2a1660;
+        text-align: center;
+        padding: 0.6rem 0.6rem 0.85rem;
+        max-width: min(86vw, 560px);
+      }
+      .polaroid figcaption b {
+        display: block;
+        font-family: var(--bebas);
+        font-weight: 400;
+        font-size: 1.5rem;
+        letter-spacing: 0.06em;
+        color: var(--morado);
+        line-height: 1;
+      }
+      .polaroid figcaption span {
+        font-family: var(--redonda);
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+      .visor-btn {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(0, 0, 0, 0.35);
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        z-index: 1;
+      }
+      .visor-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .visor-btn:active {
+        transform: scale(0.9);
+      }
+      #visorCerrar {
+        top: 1rem;
+        right: 1rem;
+      }
+      #visorAnt {
+        left: 0.6rem;
+        top: 50%;
+        margin-top: -23px;
+      }
+      #visorSig {
+        right: 0.6rem;
+        top: 50%;
+        margin-top: -23px;
+      }
+      .visor-cuenta {
+        position: absolute;
+        top: 1.6rem;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--bebas);
+        letter-spacing: 0.25em;
+        color: var(--lila);
+        pointer-events: none;
+      }
+      .acciones-final {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      @media (hover: hover) {
+        .btn:hover {
+          filter: brightness(1.12);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulso {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cancha"></div>
+    <div class="oscuro"></div>
+    <div class="reflector rf1"></div>
+    <div class="reflector rf2"></div>
+    <div class="haz h1"></div>
+    <div class="haz h2"></div>
+    <canvas id="gradas"></canvas>
+    <div class="rayos"></div>
+    <div class="pulso" id="pulso"></div>
+
+    <!-- 0. Portada -->
+    <section class="escena" id="esIntro">
+      <div class="marcador">
+        <div class="ticker"><span id="ticker"></span></div>
+        <div class="equipos">
+          <div class="equipo a" id="eqA"></div>
+          <div class="goles"><b id="golA">0</b><i>:</i><b id="golB">0</b></div>
+          <div class="equipo b" id="eqB"></div>
+        </div>
+      </div>
+      <p class="chico" id="introChico"></p>
+      <h1 class="nombre" id="introNombre"></h1>
+      <p class="frase" id="introSub"></p>
+      <button class="btn" id="btnEmpezar"></button>
+    </section>
+
+    <!-- 1. Pastel -->
+    <section class="escena" id="esPastel">
+      <h2 class="medio" id="tituloPastel"></h2>
+      <svg class="pastel" viewBox="0 0 300 270">
+        <defs>
+          <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1f3a8a" />
+            <stop offset="1" stop-color="#0a1a44" />
+          </linearGradient>
+          <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c8a2ff" />
+            <stop offset="1" stop-color="#8a55d6" />
+          </linearGradient>
+          <radialGradient id="fuego" cx=".5" cy=".7" r=".6">
+            <stop offset="0" stop-color="#fff7d1" />
+            <stop offset=".45" stop-color="#ffc24d" />
+            <stop offset="1" stop-color="#ff7a1a" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="150" cy="252" rx="138" ry="14" fill="#fff" opacity=".9" />
+        <rect x="38" y="168" width="224" height="80" rx="12" fill="url(#p1)" />
+        <path
+          d="M38 180 Q38 168 50 168 H250 Q262 168 262 180 V188 q-10 14 -20 0 q-10 18 -22 0 q-10 12 -22 0 q-12 20 -24 0 q-10 12 -22 0 q-12 16 -24 0 q-10 12 -22 0 q-12 18 -24 0 q-10 12 -22 0 q-10 14 -20 0 Z"
+          fill="#ffd200"
+        />
+        <g fill="#c8a2ff">
+          <circle cx="70" cy="222" r="4" />
+          <circle cx="110" cy="230" r="4" />
+          <circle cx="150" cy="220" r="4" />
+          <circle cx="190" cy="230" r="4" />
+          <circle cx="230" cy="222" r="4" />
+        </g>
+        <rect x="72" y="112" width="156" height="60" rx="10" fill="url(#p2)" />
+        <path
+          d="M72 122 Q72 112 82 112 H218 Q228 112 228 122 V128 q-9 12 -18 0 q-10 16 -20 0 q-9 10 -18 0 q-10 16 -20 0 q-9 10 -18 0 q-10 16 -20 0 q-9 10 -18 0 q-9 12 -18 0 Z"
+          fill="#fff"
+        />
+        <g fill="#ffd200">
+          <circle cx="100" cy="150" r="3" />
+          <circle cx="130" cy="156" r="3" />
+          <circle cx="170" cy="156" r="3" />
+          <circle cx="200" cy="150" r="3" />
+        </g>
+        <g class="velas"></g>
+      </svg>
+      <p class="frase" id="frasePastel" style="min-height: 1.4em"></p>
+      <p class="ayuda" id="ayudaPastel"></p>
+      <button class="btn btn-sec btn-mini" id="btnMicro">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg
+        ><span></span>
+      </button>
+      <button
+        class="btn"
+        id="btnPastel"
+        style="opacity: 0; visibility: hidden"
+      ></button>
+    </section>
+
+    <!-- 2. Penales -->
+    <section class="escena" id="esPenales">
+      <h2 class="medio" id="tituloPenales"></h2>
+      <div class="contador-goles" id="contadorGoles"></div>
+      <div class="zona-penal" id="zonaPenal">
+        <svg class="porteria" viewBox="0 0 330 150">
+          <defs>
+            <pattern
+              id="red"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M0 0 L10 10 M10 0 L0 10"
+                stroke="rgba(255,255,255,.35)"
+                stroke-width=".8"
+              />
+            </pattern>
+          </defs>
+          <g class="red">
+            <path d="M12 10 H318 L306 140 H24 Z" fill="url(#red)" />
+            <path
+              d="M12 10 L24 140 M318 10 L306 140"
+              stroke="rgba(255,255,255,.4)"
+            />
+          </g>
+          <path
+            d="M6 148 V6 H324 V148"
+            fill="none"
+            stroke="#fff"
+            stroke-width="7"
+            stroke-linejoin="round"
+          />
+          <g class="portero" transform="translate(165 140)">
+            <g class="cuerpo-portero">
+              <rect
+                x="-10"
+                y="-30"
+                width="9"
+                height="30"
+                rx="4"
+                fill="#1c1c1c"
+              />
+              <rect x="1" y="-30" width="9" height="30" rx="4" fill="#1c1c1c" />
+              <rect
+                x="-16"
+                y="-70"
+                width="32"
+                height="42"
+                rx="8"
+                fill="#7a7f8c"
+              />
+              <rect x="-16" y="-58" width="32" height="5" fill="#d23b3b" />
+              <path
+                d="M-14 -66 L -34 -84"
+                stroke="#7a7f8c"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <path
+                d="M14 -66 L 34 -84"
+                stroke="#7a7f8c"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <circle cx="-36" cy="-87" r="7" fill="#e85d2a" />
+              <circle cx="36" cy="-87" r="7" fill="#e85d2a" />
+              <circle cx="0" cy="-82" r="12" fill="#c98b5e" />
+              <path
+                d="M-12 -86 Q0 -100 12 -86 Q6 -92 0 -92 Q-6 -92 -12 -86Z"
+                fill="#2a1a10"
+              />
+            </g>
+          </g>
+        </svg>
+        <svg class="mira" id="mira">
+          <line
+            id="miraLinea"
+            stroke="#ffd200"
+            stroke-width="4"
+            stroke-dasharray="1 12"
+            stroke-linecap="round"
+          />
+          <circle
+            id="miraPunto"
+            r="14"
+            fill="rgba(255,210,0,.15)"
+            stroke="#ffd200"
+            stroke-width="3"
+          />
+        </svg>
+        <div class="sombra-balon" id="sombraBalon"></div>
+        <svg class="balon" id="balon" viewBox="0 0 64 64">
+          <circle
+            cx="32"
+            cy="32"
+            r="30"
+            fill="#fff"
+            stroke="#222"
+            stroke-width="2"
+          />
+          <g fill="#7b2ff7">
+            <path d="M32 20 L42 27 L38 39 L26 39 L22 27 Z" />
+          </g>
+          <g fill="#1d1d1d">
+            <path d="M32 2.5 L38 9 L32 15 L26 9 Z" />
+            <path d="M60 26 L56 35 L48 31 L50 22 Z" />
+            <path d="M4 26 L8 35 L16 31 L14 22 Z" />
+            <path d="M14 52 L22 48 L26 56 L20 61 Z" />
+            <path d="M50 52 L42 48 L38 56 L44 61 Z" />
+          </g>
+          <g stroke="#1d1d1d" stroke-width="1.6">
+            <path
+              d="M32 15 V20 M42 27 L50 22 M22 27 L14 22 M38 39 L42 48 M26 39 L22 48"
+            />
+          </g>
+          <circle cx="24" cy="20" r="6" fill="#fff" opacity=".35" />
+        </svg>
+        <div class="gol-texto" id="golTexto">¡GOOOL!</div>
+        <div class="aviso" id="aviso"></div>
+      </div>
+      <div class="pie">
+        <p class="frase" id="mensajeGol"></p>
+        <p class="ayuda" id="ayudaPenales"></p>
+        <button
+          class="btn"
+          id="btnPenales"
+          style="opacity: 0; visibility: hidden"
+        ></button>
+      </div>
+    </section>
+
+    <!-- 3. El estadio se pinta de morado -->
+    <section class="escena" id="esMar" style="padding: 0">
+      <canvas id="mar"></canvas>
+      <div class="textos">
+        <p class="frase" id="fraseMar"></p>
+        <h2 class="ipurple" id="ipurple"></h2>
+      </div>
+      <div class="abajo">
+        <div class="barra" id="barraMar"><div></div></div>
+        <p class="ayuda" id="ayudaMar"></p>
+        <button
+          class="btn"
+          id="btnMar"
+          style="opacity: 0; visibility: hidden"
+        ></button>
+      </div>
+    </section>
+
+    <!-- 4. Siete deseos -->
+    <section class="escena" id="esCartas">
+      <h2 class="medio" id="tituloCartas"></h2>
+      <div class="mazo" id="mazo"></div>
+      <p class="frase" id="deseo"></p>
+      <p class="ayuda" id="ayudaCartas"></p>
+      <button
+        class="btn"
+        id="btnCartas"
+        style="opacity: 0; visibility: hidden"
+      ></button>
+    </section>
+
+    <!-- 5. Trofeo y final -->
+    <section class="escena" id="esTrofeo">
+      <h2 class="medio" id="tituloTrofeo" style="margin-bottom: 1rem"></h2>
+      <svg class="trofeo" id="trofeo" viewBox="0 0 200 260">
+        <defs>
+          <linearGradient id="oroG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b88a10" />
+            <stop offset=".45" stop-color="#ffe680" />
+            <stop offset=".6" stop-color="#ffd23a" />
+            <stop offset="1" stop-color="#a87a05" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M52 30 C 10 30, 14 92, 62 96"
+          fill="none"
+          stroke="url(#oroG)"
+          stroke-width="10"
+        />
+        <path
+          d="M148 30 C 190 30, 186 92, 138 96"
+          fill="none"
+          stroke="url(#oroG)"
+          stroke-width="10"
+        />
+        <path
+          d="M46 18 H154 C 154 96, 128 128, 100 132 C 72 128, 46 96, 46 18 Z"
+          fill="url(#oroG)"
+        />
+        <ellipse cx="100" cy="18" rx="54" ry="8" fill="#ffe680" />
+        <path
+          d="M100 58 C 92 50, 80 54, 86 66 L 100 78 L 114 66 C 120 54, 108 50, 100 58 Z"
+          fill="#9b5de5"
+          stroke="#fff"
+          stroke-width="1.5"
+        />
+        <path d="M92 132 H108 L112 176 H88 Z" fill="url(#oroG)" />
+        <rect x="64" y="176" width="72" height="18" rx="4" fill="url(#oroG)" />
+        <rect
+          x="52"
+          y="194"
+          width="96"
+          height="46"
+          rx="6"
+          fill="#2a1660"
+          stroke="#ffd200"
+          stroke-width="3"
+        />
+        <text
+          x="100"
+          y="224"
+          text-anchor="middle"
+          font-family="Bebas Neue, Impact"
+          font-size="20"
+          fill="#ffd200"
+          class="placa"
+        ></text>
+        <path
+          d="M66 34 C 68 70, 78 100, 92 116"
+          stroke="#fff"
+          stroke-width="5"
+          opacity=".45"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div class="barra" id="barraTrofeo"><div></div></div>
+      <p class="ayuda" id="ayudaTrofeo"></p>
+      <h1
+        class="grande"
+        id="campeona"
+        style="opacity: 0; margin-top: 0.4rem"
+      ></h1>
+      <p
+        class="frase"
+        id="fraseFinal"
+        style="opacity: 0; margin-top: 0.5rem"
+      ></p>
+      <p class="firma" id="firmaFinal" style="opacity: 0"></p>
+      <div class="acciones-final">
+        <button
+          class="btn"
+          id="btnRecuerdos"
+          style="opacity: 0; visibility: hidden"
+        >
+          Ver recuerdos
+        </button>
+        <button
+          class="btn btn-sec"
+          id="btnRepetir"
+          style="opacity: 0; visibility: hidden"
+        >
+          Otra vez
+        </button>
+      </div>
+    </section>
+
+    <div id="globos"></div>
+    <canvas id="frente"></canvas>
+    <button class="ui" id="btnPantalla" aria-label="Pantalla completa">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+      </svg>
+    </button>
+    <!-- Visor de fotos y video -->
+    <div class="visor" id="visor" role="dialog" aria-modal="true">
+      <div class="visor-cuenta" id="visorCuenta"></div>
+      <button class="visor-btn" id="visorCerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <button class="visor-btn" id="visorAnt" aria-label="Anterior">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <figure class="polaroid" id="polaroid">
+        <div class="marco" id="marco"></div>
+        <figcaption>
+          <b id="visorTitulo"></b><span id="visorTexto"></span>
+        </figcaption>
+      </figure>
+      <button class="visor-btn" id="visorSig" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    <nav class="pasos" id="pasos" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </nav>
+    <div class="toast" id="toast"></div>
+    <div class="reproductor" id="reproductor">
+      <div class="disco" id="disco"></div>
+      <div class="pista">
+        <b>Dynamite</b>
+        <small>BTS</small>
+        <div class="progreso" id="progreso" title="Adelantar o regresar">
+          <div></div>
+        </div>
+      </div>
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="rbtn" id="btnPlay" aria-label="Pausar">
+        <svg viewBox="0 0 24 24">
+          <g class="ic-pausa">
+            <rect class="relleno" x="6" y="5" width="4" height="14" rx="1" />
+            <rect class="relleno" x="14" y="5" width="4" height="14" rx="1" />
+          </g>
+          <path class="ic-play relleno" d="M7 4.5v15l12-7.5z" />
+        </svg>
+      </button>
+      <button class="rbtn" id="btnSonido" aria-label="Silenciar">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 10v4h4l5 4V6L8 10H4z" />
+          <path
+            class="ondas"
+            d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"
+          />
+        </svg>
+      </button>
+    </div>
+    <audio id="musica" src="BTS-DYNAMITE.mp3" loop preload="auto"></audio>
+
+    <script>
+      /* ================= PERSONALIZA AQUÍ ================= */
+      const CONFIG = {
+        nombre: "Joely",
+        de: "Pipe",
+        intro: {
+          ticker:
+            "ARMY de corazón · Azulcrema de afición · Hoy cumple Joely · ",
+          rival: "Un año más",
+          chico: "Feliz cumpleaños",
+          sub: "Morada de corazón, azulcrema de afición",
+          boton: "Empezar la fiesta",
+        },
+        pastel: {
+          titulo: "Tu pastel",
+          velas: 7,
+          ayuda: "Toca las velas para apagarlas",
+          micro: "Soplar con el micrófono",
+          alTerminar: "¡Pide un deseo!",
+          boton: "A la cancha",
+        },
+        penales: {
+          titulo: "Tanda de penales",
+          ayuda: "Desliza el balón hacia la portería",
+          goles: [
+            "¡Golazo! Así de bien te va a ir este año.",
+            "¡Otro! Nadie te para cuando te propones algo.",
+            "¡Hat-trick! Eres la goleadora de mi vida, amiga.",
+          ],
+          atajada: "¡La atajó! Otra vez",
+          afuera: "¡Uy, afuera!",
+          boton: "Seguir",
+        },
+        mar: {
+          frase: "Ahora, un estadio entero se pinta de tu color favorito…",
+          ayuda: "Desliza el dedo para pintarlo de morado",
+          grande: "I purple you, Joely",
+          boton: "Seguir",
+        },
+        cartas: {
+          titulo: "7 deseos para ti",
+          ayuda: "Voltea cada carta",
+          deseos: [
+            ["Risas", "Que este año te rías hasta que te duela la panza."],
+            ["Sueños", "Que cumplas cada cosa que te propongas, una por una."],
+            [
+              "Música",
+              "Que nunca te falte tu playlist favorita sonando fuerte.",
+            ],
+            [
+              "Concierto",
+              "Que por fin vayas a ese concierto con el que tanto sueñas.",
+            ],
+            [
+              "Estadio",
+              "Que veas muchos partidos en el estadio… y que siempre gane tu equipo.",
+            ],
+            [
+              "Amistad",
+              "Que siempre estés rodeada de gente que te quiera bonito.",
+            ],
+            ["Tú", "Que nunca dejes de ser tan increíble como eres."],
+          ],
+          boton: "Último paso",
+        },
+        // Una foto o video por carta, en el mismo orden que los deseos.
+        // girar: -90 / 90 / 180 endereza fotos que salieron de lado.
+        fotos: [
+          { src: "1.jpeg" },
+          { src: "2.jpeg" },
+          { src: "3.mp4", video: true },
+          { src: "4.jpeg" },
+          { src: "5.jpeg" },
+          { src: "6.jpeg", girar: -90 },
+          { src: "7.jpeg" },
+        ],
+        trofeo: {
+          titulo: "Este trofeo es para ti",
+          ayuda: "Mantén presionada la copa para levantarla",
+          placa: "JOELY",
+          campeona: "¡Campeona!",
+          frase:
+            "Feliz cumpleaños, Joely. Que este año ganes todo y brilles más que nunca. ¡Vamos América! I purple you.",
+          firma: "— Pipe",
+        },
+      };
+
+      /* ================= UTILIDADES ================= */
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+      const NS = "http://www.w3.org/2000/svg";
+      const rnd = gsap.utils.random;
+      let W = innerWidth,
+        H = innerHeight;
+      let escenaActual = "intro";
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const vibrar = (ms) => {
+        try {
+          navigator.vibrate && navigator.vibrate(ms);
+        } catch (e) {}
+      };
+      const centro = (el) => {
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];
+      };
+      function partir(el, texto) {
+        el.textContent = "";
+        texto.split(" ").forEach((w, i, a) => {
+          const pw = document.createElement("span");
+          pw.className = "palabra";
+          [...w].forEach((ch) => {
+            const l = document.createElement("span");
+            l.className = "letra";
+            l.textContent = ch;
+            pw.appendChild(l);
+          });
+          el.appendChild(pw);
+          if (i < a.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+        return el.querySelectorAll(".letra");
+      }
+      function escribir(el, texto) {
+        gsap.killTweensOf(el.querySelectorAll(".letra"));
+        return gsap.fromTo(
+          partir(el, texto),
+          { opacity: 0, y: 14, filter: "blur(6px)" },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.6,
+            stagger: 0.016,
+            ease: "power3.out",
+          },
+        );
+      }
+      // letras del nombre alternando morado y amarillo
+      function colorear(letras) {
+        const c = ["#c8a2ff", "#ffd200", "#ff9ad5", "#ffffff", "#9b5de5"];
+        letras.forEach((l, i) => {
+          l.style.color = c[i % c.length];
+        });
+        return letras;
+      }
+      function entrar(sel) {
+        return gsap
+          .timeline()
+          .set(sel, { autoAlpha: 1 })
+          .fromTo(
+            sel,
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+          );
+      }
+      function salir(sel) {
+        return gsap.to(sel, {
+          autoAlpha: 0,
+          y: -30,
+          duration: 0.55,
+          ease: "power2.in",
+        });
+      }
+      function sacudir(f = 10) {
+        gsap.fromTo(
+          "body",
+          { x: -f },
+          { x: 0, duration: 0.5, ease: "elastic.out(1.2, .2)" },
+        );
+      }
+      // cambia el ambiente: 'estadio' (América) o 'concierto' (BTS)
+      function ambiente(modo) {
+        const concierto = modo === "concierto";
+        gsap.to(".oscuro", { opacity: concierto ? 1 : 0, duration: 1.4 });
+        gsap.to(".haz", { opacity: concierto ? 0.55 : 0.3, duration: 1.4 });
+        gsap.to(".reflector", { autoAlpha: concierto ? 0 : 1, duration: 1.4 });
+        aficion.morada = concierto;
+      }
+
+      function toast(texto, dur = 2.6) {
+        const t = $("#toast");
+        t.textContent = texto;
+        gsap.killTweensOf(t);
+        gsap.fromTo(
+          t,
+          { opacity: 0, y: -20 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2)" },
+        );
+        gsap.to(t, { opacity: 0, y: -20, duration: 0.4, delay: dur });
+      }
+      // indicador de escenas (1 a 5)
+      function paso(n) {
+        gsap.to("#pasos", { opacity: 1, duration: 0.6 });
+        $$("#pasos i").forEach((p, i) => {
+          p.className = i < n - 1 ? "hecho" : i === n - 1 ? "actual" : "";
+        });
+      }
+
+      /* ================= MÚSICA: Dynamite (BTS) ================= */
+      const musica = $("#musica");
+      const audio = {
+        volumen: 0.7,
+        bpm: 114, // tempo de Dynamite, se usa si no hay analizador
+        an: null,
+        datos: null,
+        graves: 0,
+        promedio: 0.3,
+        golpe: false,
+        tGolpe: 0,
+        ultimoBeat: -1,
+        disponible: true,
+        eraSonando: false,
+      };
+      const barrasEq = $$("#eq i"),
+        capaPulso = $("#pulso");
+      // El analizador real solo funciona servido por http(s); abriendo el
+      // archivo directo (file://) el navegador lo bloquearía y silenciaría la
+      // canción, así que en ese caso se simula el ritmo con el tempo.
+      function prepararAnalizador() {
+        if (audio.an || !/^https?:$/.test(location.protocol)) return;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const an = ac.createAnalyser();
+          an.fftSize = 256;
+          an.smoothingTimeConstant = 0.7;
+          ac.createMediaElementSource(musica).connect(an);
+          an.connect(ac.destination);
+          audio.ac = ac;
+          audio.an = an;
+          audio.datos = new Uint8Array(an.frequencyBinCount);
+        } catch (e) {}
+        audio.ac && audio.ac.resume();
+      }
+      function leerAudio(t) {
+        audio.golpe = false;
+        const sonando = !musica.paused && !musica.muted;
+        if (!sonando) {
+          audio.graves *= 0.9;
+        } else if (audio.an) {
+          audio.an.getByteFrequencyData(audio.datos);
+          let g = 0;
+          for (let i = 1; i < 7; i++) g += audio.datos[i];
+          g /= 6 * 255;
+          audio.promedio = audio.promedio * 0.96 + g * 0.04;
+          if (g > audio.promedio * 1.12 && g > 0.45 && t - audio.tGolpe > 260) {
+            audio.golpe = true;
+            audio.tGolpe = t;
+          }
+          audio.graves = Math.max(0, (g - audio.promedio * 0.8) * 3);
+        } else {
+          const b = (musica.currentTime * audio.bpm) / 60,
+            n = Math.floor(b);
+          audio.graves = Math.pow(1 - (b - n), 3) * 0.9;
+          if (n !== audio.ultimoBeat) {
+            audio.golpe = true;
+            audio.ultimoBeat = n;
+          }
+        }
+        audio.graves = Math.min(1, audio.graves);
+        // ecualizador del reproductor
+        barrasEq.forEach((b, i) => {
+          let v;
+          if (audio.an && sonando) v = audio.datos[2 + i * 9] / 255;
+          else
+            v = sonando
+              ? 0.25 + audio.graves * 0.5 + 0.25 * Math.sin(t / (90 + i * 37) + i)
+              : 0.15;
+          b.style.transform = `scaleY(${Math.max(0.12, Math.min(1, v))})`;
+        });
+        capaPulso.style.opacity = (audio.graves * 0.55).toFixed(3);
+      }
+      function iniciarMusica() {
+        prepararAnalizador();
+        musica.volume = 0;
+        musica
+          .play()
+          .then(() => {
+            gsap.to(musica, { volume: audio.volumen, duration: 4 });
+            gsap.to("#reproductor", {
+              opacity: 1,
+              pointerEvents: "auto",
+              duration: 0.6,
+              delay: 0.4,
+            });
+            toast("♪ Sonando: Dynamite — BTS");
+          })
+          .catch(() => {
+            audio.disponible = false;
+          });
+      }
+      const giroDisco = gsap.to("#disco", {
+        rotation: 360,
+        duration: 2.2,
+        repeat: -1,
+        ease: "none",
+        paused: true,
+      });
+      function actualizarBotones() {
+        $("#btnPlay").classList.toggle("pausado", musica.paused);
+        $("#btnPlay").setAttribute(
+          "aria-label",
+          musica.paused ? "Reproducir" : "Pausar",
+        );
+        $("#btnSonido .ondas").style.opacity = musica.muted ? 0.15 : 1;
+        $("#btnSonido").setAttribute(
+          "aria-label",
+          musica.muted ? "Activar sonido" : "Silenciar",
+        );
+        musica.paused ? giroDisco.pause() : giroDisco.play();
+      }
+      function alternarPlay() {
+        if (musica.paused) {
+          audio.ac && audio.ac.resume();
+          musica.play().catch(() => {});
+        } else musica.pause();
+      }
+      function alternarMute() {
+        musica.muted = !musica.muted;
+        actualizarBotones();
+        toast(musica.muted ? "Música silenciada" : "♪ Música activada", 1.4);
+      }
+      // baja la música mientras se usa el micrófono para soplar
+      function bajarMusica(si) {
+        gsap.to(musica, {
+          volume: si ? 0.06 : audio.volumen,
+          duration: si ? 0.4 : 1.5,
+        });
+      }
+      ["play", "pause", "volumechange"].forEach((ev) =>
+        musica.addEventListener(ev, actualizarBotones),
+      );
+      musica.addEventListener("error", () => {
+        audio.disponible = false;
+        gsap.set("#reproductor", { display: "none" });
+      });
+      musica.addEventListener("timeupdate", () => {
+        if (musica.duration)
+          $("#progreso div").style.width =
+            (musica.currentTime / musica.duration) * 100 + "%";
+      });
+      (() => {
+        const barra = $("#progreso");
+        let arrastrando = false;
+        const buscar = (e) => {
+          const r = barra.getBoundingClientRect();
+          const p = gsap.utils.clamp(0, 1, (e.clientX - r.left) / r.width);
+          if (musica.duration) musica.currentTime = p * musica.duration;
+          $("#progreso div").style.width = p * 100 + "%";
+        };
+        barra.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          arrastrando = true;
+          barra.setPointerCapture(e.pointerId);
+          buscar(e);
+        });
+        barra.addEventListener("pointermove", (e) => arrastrando && buscar(e));
+        barra.addEventListener("pointerup", () => (arrastrando = false));
+        barra.addEventListener("pointercancel", () => (arrastrando = false));
+      })();
+      $("#reproductor").addEventListener("pointerdown", (e) =>
+        e.stopPropagation(),
+      );
+      $("#btnPlay").addEventListener("click", (e) => {
+        e.stopPropagation();
+        alternarPlay();
+      });
+      $("#btnSonido").addEventListener("click", (e) => {
+        e.stopPropagation();
+        alternarMute();
+      });
+      // pausa si cambias de pestaña y retoma al volver
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          audio.eraSonando = !musica.paused;
+          musica.pause();
+        } else if (audio.eraSonando) musica.play().catch(() => {});
+      });
+
+      /* ================= GRADAS, PAPELITOS, CHISPAS Y FUEGOS ================= */
+      const cG = $("#gradas"),
+        xG = cG.getContext("2d");
+      const cF = $("#frente"),
+        xF = cF.getContext("2d");
+      const aficion = { gente: [], morada: false, mezcla: 0 };
+      let flashes = [],
+        papelitos = [],
+        chispas = [],
+        cohetes = [],
+        ola = -1;
+      const brillo = (c1, c2) => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 32;
+        const g = c.getContext("2d");
+        const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+        gr.addColorStop(0, "#fff");
+        gr.addColorStop(0.25, c1);
+        gr.addColorStop(1, c2);
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 32, 32);
+        return c;
+      };
+      const SPR = {
+        amarillo: brillo("rgba(255,215,40,.85)", "rgba(255,200,0,0)"),
+        azul: brillo("rgba(110,150,255,.8)", "rgba(60,100,255,0)"),
+        lila: brillo("rgba(200,162,255,.85)", "rgba(155,93,229,0)"),
+        rosa: brillo("rgba(255,122,198,.8)", "rgba(255,122,198,0)"),
+        blanco: brillo("rgba(255,255,255,.8)", "rgba(255,255,255,0)"),
+      };
+      const TODOS = ["amarillo", "lila", "blanco", "rosa", "azul"];
+      function ajustar() {
+        W = innerWidth;
+        H = innerHeight;
+        for (const c of [cG, cF]) {
+          c.width = W * dpr;
+          c.height = H * dpr;
+          c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        aficion.gente = [];
+        const filas = 14,
+          top = H * 0.1,
+          base = H * 0.4;
+        for (let r = 0; r < filas; r++) {
+          const y = top + ((base - top) * r) / (filas - 1),
+            tam = 3 + r * 0.35;
+          for (let x = rnd(0, 8); x < W; x += tam * 2.3) {
+            const k = Math.random();
+            aficion.gente.push({
+              x,
+              y,
+              tam,
+              c: k < 0.5 ? "#ffd200" : k < 0.8 ? "#1c3a99" : "#e8ecf5",
+              m: k < 0.5 ? "#9b5de5" : k < 0.8 ? "#c8a2ff" : "#ff9ad5",
+              f: Math.random() * 6.28,
+            });
+          }
+        }
+        if (penal.listo) colocarBalon();
+        if (mar.activo) crearMar();
+      }
+      function papel(x, y, n, fuerza = 10) {
+        const colores = [
+          "#ffd200",
+          "#9b5de5",
+          "#1c3a99",
+          "#ffffff",
+          "#c8a2ff",
+          "#ff7ac6",
+        ];
+        for (let i = 0; i < n; i++) {
+          const a = rnd(-Math.PI * 0.92, -Math.PI * 0.08),
+            v = rnd(fuerza * 0.35, fuerza);
+          papelitos.push({
+            x,
+            y,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v,
+            w: rnd(5, 9),
+            h: rnd(8, 13),
+            rot: Math.random() * 6.28,
+            vr: rnd(-0.25, 0.25),
+            giro: Math.random() * 6.28,
+            c: colores[i % colores.length],
+            vida: 1,
+            corazon: Math.random() < 0.2,
+          });
+        }
+      }
+      function lluviaPapel(n) {
+        for (let i = 0; i < n; i++)
+          papelitos.push({
+            x: Math.random() * W,
+            y: -rnd(10, 200),
+            vx: rnd(-1, 1),
+            vy: rnd(1, 3),
+            w: rnd(5, 9),
+            h: rnd(8, 13),
+            rot: Math.random() * 6.28,
+            vr: rnd(-0.2, 0.2),
+            giro: Math.random() * 6.28,
+            c: ["#ffd200", "#9b5de5", "#ffffff", "#1c3a99"][i % 4],
+            vida: 1,
+            corazon: Math.random() < 0.2,
+          });
+      }
+      function chispazo(x, y, n, tipos = TODOS, fuerza = 4) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * 6.28,
+            v = Math.random() * fuerza + 0.5;
+          chispas.push({
+            x,
+            y,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v,
+            vida: 1,
+            tam: rnd(6, 16),
+            s: tipos[i % tipos.length],
+          });
+        }
+      }
+      function cohete() {
+        cohetes.push({
+          x: rnd(W * 0.15, W * 0.85),
+          y: H + 10,
+          vy: -rnd(9, 12.5),
+          alto: rnd(H * 0.1, H * 0.35),
+          s: ["amarillo", "lila", "rosa"][Math.floor(Math.random() * 3)],
+        });
+      }
+      function festejoGradas() {
+        ola = 0;
+        for (let i = 0; i < 25; i++)
+          flashes.push({
+            x: Math.random() * W,
+            y: rnd(H * 0.1, H * 0.4),
+            vida: rnd(0.6, 1),
+          });
+      }
+      function corazon(g, s) {
+        g.beginPath();
+        g.moveTo(0, s * 0.35);
+        g.bezierCurveTo(-s, -s * 0.25, -s * 0.45, -s, 0, -s * 0.45);
+        g.bezierCurveTo(s * 0.45, -s, s, -s * 0.25, 0, s * 0.35);
+        g.fill();
+      }
+      addEventListener("pointerdown", (e) => {
+        if (!mar.activo)
+          chispazo(
+            e.clientX,
+            e.clientY,
+            6,
+            ["amarillo", "lila", "blanco"],
+            2.5,
+          );
+      });
+
+      // lo que pasa en cada golpe de la canción
+      let golpes = 0;
+      function alRitmo() {
+        golpes++;
+        if (!mar.activo)
+          for (let i = 0; i < 6; i++)
+            flashes.push({
+              x: Math.random() * W,
+              y: rnd(H * 0.1, H * 0.4),
+              vida: 1,
+            });
+        if (escenaActual === "intro" && golpes % 2 === 0) {
+          gsap.fromTo(
+            "#introNombre",
+            { scale: 1.06 },
+            { scale: 1, duration: 0.35, ease: "power2.out" },
+          );
+        }
+        if (escenaActual === "final") {
+          gsap.fromTo(
+            "#campeona",
+            { scale: 1.07 },
+            { scale: 1, duration: 0.3, ease: "power2.out" },
+          );
+          if (golpes % 4 === 0)
+            chispazo(rnd(W * 0.1, W * 0.9), rnd(H * 0.1, H * 0.4), 14, undefined, 3);
+        }
+        if (golpes % 8 === 0)
+          gsap.fromTo(
+            ".haz",
+            { filter: "blur(8px) brightness(1.7)" },
+            { filter: "blur(8px) brightness(1)", duration: 0.6 },
+          );
+      }
+
+      function mezclarColor(a, b, t) {
+        const pa = parseInt(a.slice(1), 16),
+          pb = parseInt(b.slice(1), 16);
+        const r = ((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t,
+          g = ((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t,
+          bl = (pa & 255) * (1 - t) + (pb & 255) * t;
+        return `rgb(${r | 0},${g | 0},${bl | 0})`;
+      }
+      function bucle(t) {
+        leerAudio(t);
+        if (audio.golpe) alRitmo();
+        aficion.mezcla += ((aficion.morada ? 1 : 0) - aficion.mezcla) * 0.03;
+        xG.clearRect(0, 0, W, H);
+        if (ola >= 0) {
+          ola += 14;
+          if (ola > W + 200) ola = -1;
+        }
+        if (!mar.activo) {
+          for (const a of aficion.gente) {
+            let salto =
+              Math.max(0, Math.sin(t / 260 + a.f)) * 1.2 +
+              audio.graves * (2 + a.tam * 0.6);
+            if (ola >= 0)
+              salto += Math.max(0, 1 - Math.abs(a.x - ola) / 90) * 8;
+            xG.fillStyle =
+              aficion.mezcla < 0.02
+                ? a.c
+                : mezclarColor(a.c, a.m, aficion.mezcla);
+            xG.globalAlpha = 0.55;
+            xG.beginPath();
+            xG.arc(a.x, a.y - salto, a.tam, 0, 6.28);
+            xG.fill();
+          }
+          xG.globalAlpha = 1;
+          if (Math.random() < 0.25)
+            flashes.push({
+              x: Math.random() * W,
+              y: rnd(H * 0.1, H * 0.4),
+              vida: 1,
+            });
+          xG.globalCompositeOperation = "lighter";
+          for (const f of flashes) {
+            f.vida -= 0.08;
+            xG.globalAlpha = Math.max(0, f.vida);
+            xG.drawImage(SPR.blanco, f.x - 8, f.y - 8, 16, 16);
+          }
+          flashes = flashes.filter((f) => f.vida > 0);
+          xG.globalCompositeOperation = "source-over";
+          xG.globalAlpha = 1;
+        } else dibujarMar(t);
+
+        xF.clearRect(0, 0, W, H);
+        xF.globalCompositeOperation = "lighter";
+        for (const c of cohetes) {
+          c.y += c.vy;
+          c.vy *= 0.985;
+          chispas.push({
+            x: c.x,
+            y: c.y,
+            vx: 0,
+            vy: 1,
+            vida: 0.5,
+            tam: 6,
+            s: c.s,
+          });
+          if (c.y <= c.alto || c.vy > -2) {
+            c.fin = true;
+            chispazo(c.x, c.y, 70, [c.s, c.s, "blanco"], 6);
+          }
+        }
+        cohetes = cohetes.filter((c) => !c.fin);
+        for (const p of chispas) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.95;
+          p.vy = p.vy * 0.95 + 0.05;
+          p.vida -= 0.02;
+          xF.globalAlpha = Math.max(0, p.vida);
+          xF.drawImage(
+            SPR[p.s],
+            p.x - p.tam / 2,
+            p.y - p.tam / 2,
+            p.tam,
+            p.tam,
+          );
+        }
+        chispas = chispas.filter((p) => p.vida > 0);
+        xF.globalCompositeOperation = "source-over";
+        for (const p of papelitos) {
+          p.vy = Math.min(p.vy + 0.18, 3.2);
+          p.vx *= 0.985;
+          p.x += p.vx + Math.sin(t / 600 + p.giro) * 0.4;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.giro += 0.12;
+          if (p.y > H * 0.85) p.vida -= 0.03;
+          xF.save();
+          xF.globalAlpha = Math.max(0, p.vida);
+          xF.translate(p.x, p.y);
+          xF.rotate(p.rot);
+          xF.fillStyle = p.c;
+          if (p.corazon) corazon(xF, 8);
+          else {
+            xF.scale(Math.cos(p.giro), 1);
+            xF.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          xF.restore();
+        }
+        papelitos = papelitos.filter((p) => p.vida > 0 && p.y < H + 30);
+        xF.globalAlpha = 1;
+        requestAnimationFrame(bucle);
+      }
+
+      /* ================= GLOBOS (morados y amarillos) ================= */
+      let hayGlobos = true;
+      const COLORES_GLOBO = [
+        ["#b77bff", "#7b2ff7"],
+        ["#ffe45c", "#e3b400"],
+        ["#ff9ad5", "#e0479e"],
+        ["#6b8cff", "#1c3a99"],
+      ];
+      function globo() {
+        if (hayGlobos && document.visibilityState === "visible") {
+          const [c1, c2] =
+            COLORES_GLOBO[Math.floor(Math.random() * COLORES_GLOBO.length)];
+          const id = "g" + Math.random().toString(36).slice(2, 8);
+          const d = document.createElement("div");
+          d.className = "globo";
+          d.innerHTML = `<svg viewBox="0 0 54 82" width="54" height="82"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+      <path d="M27 2 C 10 2, 2 16, 2 28 C 2 44, 16 56, 27 60 C 38 56, 52 44, 52 28 C 52 16, 44 2, 27 2 Z" fill="url(#${id})"/>
+      <path d="M24 60 L 30 60 L 27 64 Z" fill="${c2}"/><path d="M27 64 Q 22 72 28 82" stroke="rgba(255,255,255,.5)" fill="none"/></svg>`;
+          $("#globos").appendChild(d);
+          const x = rnd(10, W - 64),
+            dur = rnd(9, 14);
+          gsap.set(d, { x, y: H + 20 });
+          const sube = gsap.to(d, {
+            y: -120,
+            duration: dur,
+            ease: "none",
+            onComplete: () => d.remove(),
+          });
+          gsap.to(d, {
+            x: x + rnd(-40, 40),
+            rotation: rnd(-10, 10),
+            duration: dur / 3,
+            repeat: 2,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+          d.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            sube.kill();
+            gsap.killTweensOf(d);
+            const [cx, cy] = centro(d);
+            chispazo(cx, cy - 10, 24, undefined, 5);
+            papel(cx, cy, 14, 6);
+            vibrar(20);
+            gsap.to(d, {
+              scale: 1.5,
+              opacity: 0,
+              duration: 0.15,
+              onComplete: () => d.remove(),
+            });
+          });
+        }
+        gsap.delayedCall(rnd(1.6, 3.2), globo);
+      }
+      function quitarGlobos() {
+        hayGlobos = false;
+        $$(".globo").forEach((g) =>
+          gsap.to(g, {
+            opacity: 0,
+            duration: 0.4,
+            onComplete: () => g.remove(),
+          }),
+        );
+      }
+
+      /* ================= 0. PORTADA ================= */
+      function portada() {
+        const c = CONFIG.intro;
+        $("#ticker").textContent = c.ticker.repeat(4);
+        $("#eqA").textContent = CONFIG.nombre;
+        $("#eqB").textContent = c.rival;
+        $("#introChico").textContent = c.chico;
+        $("#introSub").textContent = c.sub;
+        $("#btnEmpezar").textContent = c.boton;
+        const letras = colorear(partir($("#introNombre"), CONFIG.nombre));
+        // toca una letra del nombre y salta
+        letras.forEach((l) =>
+          l.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            gsap.fromTo(
+              l,
+              { scale: 1.7, rotation: rnd(-25, 25) },
+              {
+                scale: 1,
+                rotation: 0,
+                duration: 0.9,
+                ease: "elastic.out(1, .35)",
+                overwrite: "auto",
+              },
+            );
+            chispazo(...centro(l), 14, ["amarillo", "lila", "rosa"], 4);
+            papel(...centro(l), 8, 7);
+            vibrar(12);
+          }),
+        );
+        gsap.to("#ticker", {
+          xPercent: -50,
+          duration: 22,
+          repeat: -1,
+          ease: "none",
+        });
+        gsap
+          .timeline({ delay: 0.3 })
+          .set("#esIntro", { autoAlpha: 1 })
+          .fromTo(
+            ".marcador",
+            { y: -120, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "back.out(1.6)" },
+          )
+          .fromTo(
+            "#introChico",
+            { opacity: 0, letterSpacing: "1em" },
+            { opacity: 1, letterSpacing: ".3em", duration: 0.9 },
+            "-=.3",
+          )
+          .fromTo(
+            letras,
+            { opacity: 0, y: -140, rotation: () => rnd(-40, 40) },
+            {
+              opacity: 1,
+              y: 0,
+              rotation: 0,
+              duration: 1,
+              stagger: 0.1,
+              ease: "bounce.out",
+            },
+            "-=.5",
+          )
+          .add(() => {
+            sacudir(8);
+            papel(W / 2, H * 0.5, 70, 12);
+            festejoGradas();
+          })
+          .fromTo(
+            ["#introSub", "#btnEmpezar"],
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.7, stagger: 0.15 },
+          )
+          .add(() => {
+            gsap.to(letras, {
+              y: -10,
+              duration: 0.6,
+              stagger: { each: 0.1, repeat: -1, yoyo: true },
+              ease: "sine.inOut",
+            });
+            gsap.fromTo(
+              "#golA",
+              { rotationX: 0 },
+              {
+                rotationX: 360,
+                duration: 0.6,
+                onUpdate() {
+                  if (this.progress() > 0.5) $("#golA").textContent = "1";
+                },
+              },
+            );
+          }, "+=.3");
+      }
+      $("#btnEmpezar").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (escenaActual !== "intro") return;
+        escenaActual = "pastel";
+        iniciarMusica();
+        papel(...centro(e.currentTarget), 60, 12);
+        salir("#esIntro").then(escenaPastel);
+      });
+
+      /* ================= 1. PASTEL: tocar o soplar ================= */
+      let encendidas = 0,
+        micro = null;
+      function escenaPastel() {
+        const c = CONFIG.pastel,
+          g = $(".pastel .velas");
+        quitarGlobos();
+        ambiente("concierto");
+        escenaActual = "pastel";
+        paso(1);
+        partir($("#tituloPastel"), c.titulo);
+        $("#ayudaPastel").textContent = c.ayuda;
+        $("#btnMicro span").textContent = c.micro;
+        $("#btnPastel").textContent = c.boton;
+        const n = c.velas,
+          x0 = 92,
+          x1 = 208;
+        g.innerHTML = "";
+        for (let i = 0; i < n; i++) {
+          const x = n === 1 ? 150 : x0 + ((x1 - x0) * i) / (n - 1);
+          const v = document.createElementNS(NS, "g");
+          v.setAttribute("class", "vela");
+          v.innerHTML = `<rect x="${x - 4}" y="80" width="8" height="34" rx="2" fill="${i % 2 ? "#ffd200" : "#9b5de5"}"/>
+      <path d="M${x - 4} 88 l8 -4 M${x - 4} 98 l8 -4 M${x - 4} 108 l8 -4" stroke="#fff" stroke-width="2" opacity=".7"/>
+      <line x1="${x}" y1="80" x2="${x}" y2="74" stroke="#3a2a1a" stroke-width="1.5"/>
+      <g class="llama" data-x="${x}"><path d="M${x} 52 C ${x + 7} 62, ${x + 6} 74, ${x} 75 C ${x - 6} 74, ${x - 7} 62, ${x} 52 Z" fill="url(#fuego)"/></g>
+      <rect class="vela-hit" x="${x - 9}" y="44" width="18" height="72"/>`;
+          v.addEventListener("pointerdown", (ev) => {
+            ev.stopPropagation();
+            apagar(v);
+          });
+          g.appendChild(v);
+        }
+        encendidas = n;
+        $$(".pastel .llama").forEach((l, i) =>
+          gsap.to(l, {
+            scaleY: 1.18,
+            scaleX: 0.85,
+            transformOrigin: "50% 100%",
+            duration: rnd(0.12, 0.2),
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            delay: i * 0.05,
+          }),
+        );
+        entrar("#esPastel");
+        gsap.fromTo(
+          ".pastel",
+          { scale: 0.5, transformOrigin: "50% 100%" },
+          { scale: 1, duration: 1.1, ease: "elastic.out(1, .55)" },
+        );
+        gsap.fromTo(
+          ".pastel .vela",
+          { y: -40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "back.out(2)",
+            delay: 0.5,
+          },
+        );
+      }
+      function apagar(v) {
+        if (v.dataset.apagada) return;
+        v.dataset.apagada = 1;
+        const l = $(".llama", v),
+          x = +l.dataset.x;
+        gsap.killTweensOf(l);
+        gsap.to(l, {
+          scale: 0,
+          opacity: 0,
+          transformOrigin: "50% 100%",
+          duration: 0.25,
+        });
+        for (let k = 0; k < 4; k++) {
+          const h = document.createElementNS(NS, "circle");
+          h.setAttribute("cx", x);
+          h.setAttribute("cy", 70);
+          h.setAttribute("r", 3 + k);
+          h.setAttribute("fill", "rgba(225,215,240,.6)");
+          v.appendChild(h);
+          gsap.to(h, {
+            attr: { cy: 30 - k * 8, cx: x + rnd(-8, 8), r: 7 + k * 2 },
+            opacity: 0,
+            duration: 1.4,
+            delay: k * 0.1,
+            onComplete: () => h.remove(),
+          });
+        }
+        vibrar(15);
+        if (--encendidas === 0) velasListas();
+      }
+      function velasListas() {
+        pararMicro();
+        gsap.to(["#ayudaPastel", "#btnMicro"], {
+          opacity: 0,
+          duration: 0.4,
+          onComplete: () => gsap.set("#btnMicro", { display: "none" }),
+        });
+        escribir($("#frasePastel"), CONFIG.pastel.alTerminar);
+        const [x, y] = centro($(".pastel"));
+        papel(x, y - 40, 120, 14);
+        chispazo(x, y - 60, 50);
+        vibrar([40, 60, 100]);
+        gsap.fromTo(
+          ".pastel",
+          { rotation: -3 },
+          { rotation: 0, duration: 1, ease: "elastic.out(1, .3)" },
+        );
+        gsap.to("#btnPastel", { autoAlpha: 1, duration: 0.8, delay: 1.4 });
+      }
+      $("#btnMicro").addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (micro) return;
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+          });
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const an = ac.createAnalyser();
+          an.fftSize = 512;
+          ac.createMediaStreamSource(stream).connect(an);
+          const datos = new Uint8Array(an.fftSize);
+          micro = { stream, ac, activo: true };
+          bajarMusica(true);
+          $("#btnMicro span").textContent = "Sopla fuerte…";
+          let ultimo = 0;
+          (function oir(t) {
+            if (!micro || !micro.activo) return;
+            an.getByteTimeDomainData(datos);
+            let s = 0;
+            for (const v of datos) s += ((v - 128) / 128) ** 2;
+            if (Math.sqrt(s / datos.length) > 0.12 && t - ultimo > 140) {
+              ultimo = t;
+              const sig = $$(".pastel .vela").find((v) => !v.dataset.apagada);
+              if (sig) apagar(sig);
+            }
+            requestAnimationFrame(oir);
+          })(0);
+        } catch (err) {
+          $("#btnMicro span").textContent = "Sin micrófono, tócalas";
+        }
+      });
+      function pararMicro() {
+        if (!micro) return;
+        micro.activo = false;
+        micro.stream.getTracks().forEach((t) => t.stop());
+        micro.ac.close();
+        bajarMusica(false);
+      }
+      $("#btnPastel").addEventListener("click", (e) => {
+        e.stopPropagation();
+        salir("#esPastel").then(escenaPenales);
+      });
+
+      /* ================= 2. PENALES ================= */
+      const penal = { goles: 0, tirando: false, listo: false, bx: 0, by: 0 };
+      const balon = $("#balon"),
+        sombra = $("#sombraBalon");
+      function colocarBalon() {
+        penal.bx = W / 2;
+        penal.by = H * 0.76;
+        gsap.set(balon, {
+          x: penal.bx,
+          y: penal.by,
+          scale: 1,
+          rotation: 0,
+          opacity: 1,
+        });
+        gsap.set(sombra, {
+          left: penal.bx,
+          top: penal.by + 26,
+          scale: 1,
+          opacity: 1,
+        });
+      }
+      function porteriaRect() {
+        const r = $(".porteria").getBoundingClientRect();
+        return {
+          x: r.left + (r.width * 12) / 330,
+          w: (r.width * 306) / 330,
+          y: r.top + (r.height * 10) / 150,
+          h: (r.height * 130) / 150,
+        };
+      }
+      function escenaPenales() {
+        const c = CONFIG.penales;
+        ambiente("estadio");
+        escenaActual = "penales";
+        paso(2);
+        partir($("#tituloPenales"), c.titulo);
+        $("#ayudaPenales").textContent = c.ayuda;
+        $("#btnPenales").textContent = c.boton;
+        $("#contadorGoles").innerHTML = c.goles
+          .map(
+            () =>
+              '<span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#0a1a44" stroke-width="3"/></svg></span>',
+          )
+          .join("");
+        penal.listo = true;
+        colocarBalon();
+        entrar("#esPenales");
+        gsap.fromTo(
+          ".porteria",
+          { scale: 0.6, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.9,
+            ease: "back.out(1.5)",
+            delay: 0.2,
+          },
+        );
+        gsap.fromTo(
+          balon,
+          { y: H + 80 },
+          { y: penal.by, duration: 0.9, ease: "bounce.out", delay: 0.5 },
+        );
+        gsap.to(".cuerpo-portero", {
+          x: 10,
+          duration: 0.6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+        gsap.to("#ayudaPenales", {
+          y: -5,
+          duration: 1,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
+      (() => {
+        const z = $("#zonaPenal");
+        let x0,
+          y0,
+          t0,
+          arrastrando = false;
+        z.addEventListener("pointerdown", (e) => {
+          if (
+            !penal.listo ||
+            penal.tirando ||
+            penal.goles >= CONFIG.penales.goles.length ||
+            e.clientY < H * 0.5
+          )
+            return;
+          e.stopPropagation();
+          arrastrando = true;
+          x0 = e.clientX;
+          y0 = e.clientY;
+          t0 = performance.now();
+          rectP = porteriaRect();
+          z.setPointerCapture(e.pointerId);
+        });
+        let rectP = null;
+        const linea = $("#miraLinea"),
+          punto = $("#miraPunto");
+        z.addEventListener("pointermove", (e) => {
+          if (!arrastrando) return;
+          const dx = e.clientX - x0,
+            dy = e.clientY - y0;
+          gsap.set(balon, {
+            x: penal.bx + dx * 0.15,
+            y: penal.by + Math.max(-20, dy * 0.1),
+          });
+          // mira: hacia dónde iría el balón
+          if (dy < -12) {
+            const p = rectP,
+              ty = p.y + p.h * 0.5,
+              tx = penal.bx + dx * ((penal.by - ty) / -dy);
+            const dentro = tx > p.x + 8 && tx < p.x + p.w - 8;
+            const col = dentro ? "#ffd200" : "#ff5a5a";
+            linea.setAttribute("x1", penal.bx);
+            linea.setAttribute("y1", penal.by - 30);
+            linea.setAttribute("x2", tx);
+            linea.setAttribute("y2", ty);
+            linea.setAttribute("stroke", col);
+            punto.setAttribute("cx", tx);
+            punto.setAttribute("cy", ty);
+            punto.setAttribute("stroke", col);
+            gsap.set("#mira", {
+              opacity: gsap.utils.clamp(0, 0.9, -dy / 80),
+            });
+          } else gsap.set("#mira", { opacity: 0 });
+        });
+        const soltar = (e) => {
+          if (!arrastrando) return;
+          arrastrando = false;
+          gsap.to("#mira", { opacity: 0, duration: 0.2 });
+          const dx = e.clientX - x0,
+            dy = e.clientY - y0,
+            dt = Math.max(60, performance.now() - t0);
+          if (dy > -30) {
+            gsap.to(balon, { x: penal.bx, y: penal.by, duration: 0.3 });
+            return;
+          }
+          tirar(dx, dy, Math.hypot(dx, dy) / dt);
+        };
+        z.addEventListener("pointerup", soltar);
+        z.addEventListener("pointercancel", soltar);
+      })();
+      function tirar(dx, dy, vel) {
+        penal.tirando = true;
+        const p = porteriaRect();
+        const tx = penal.bx + dx * ((penal.by - (p.y + p.h * 0.5)) / -dy);
+        const ty =
+          p.y + p.h * gsap.utils.clamp(0.18, 0.85, 1 - (vel - 0.3) * 0.6);
+        const zona = tx < p.x + p.w / 3 ? -1 : tx > p.x + (p.w * 2) / 3 ? 1 : 0;
+        const adivina = Math.random() < 0.25; // el portero casi nunca adivina
+        const salto = adivina
+          ? zona
+          : [-1, 0, 1].filter((z) => z !== zona)[Math.floor(Math.random() * 2)];
+        const dentro = tx > p.x + 8 && tx < p.x + p.w - 8;
+        gsap.killTweensOf(".cuerpo-portero");
+        gsap.to(".cuerpo-portero", {
+          x: salto * 95,
+          y: salto ? 30 : -18,
+          rotation: salto * 70,
+          duration: 0.45,
+          ease: "power2.out",
+          delay: 0.12,
+          svgOrigin: "0 -40",
+        });
+        vibrar(25);
+        gsap.to(sombra, { opacity: 0, duration: 0.3 });
+        gsap
+          .timeline({
+            onComplete: () => resultado(dentro, dentro && adivina, tx, ty),
+          })
+          .to(balon, { x: tx, duration: 0.55, ease: "none" }, 0)
+          .to(balon, { y: ty, duration: 0.55, ease: "power1.out" }, 0)
+          .to(
+            balon,
+            {
+              scale: 0.42,
+              rotation: dx > 0 ? 720 : -720,
+              duration: 0.55,
+              ease: "none",
+            },
+            0,
+          );
+      }
+      function resultado(dentro, atajada, x, y) {
+        const c = CONFIG.penales;
+        if (atajada) {
+          gsap.to(balon, {
+            y: "+=" + 60,
+            x: "+=" + rnd(-80, 80),
+            scale: 0.55,
+            duration: 0.5,
+          });
+          aviso(c.atajada);
+        } else if (!dentro) {
+          gsap.to(balon, { y: "-=" + 80, opacity: 0, duration: 0.4 });
+          aviso(c.afuera);
+        } else return gol(x, y);
+        gsap.delayedCall(1.4, reiniciarTiro);
+      }
+      function aviso(texto) {
+        const a = $("#aviso");
+        a.textContent = texto;
+        gsap.fromTo(
+          a,
+          { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" },
+        );
+        gsap.to(a, { opacity: 0, duration: 0.4, delay: 1 });
+      }
+      function gol(x, y) {
+        const c = CONFIG.penales,
+          i = penal.goles++;
+        gsap.fromTo(
+          ".porteria .red",
+          { scaleY: 1 },
+          {
+            scaleY: 1.08,
+            transformOrigin: "50% 0%",
+            duration: 0.12,
+            yoyo: true,
+            repeat: 3,
+          },
+        );
+        sacudir(14);
+        vibrar([60, 40, 60, 40, 120]);
+        chispazo(x, y, 50, undefined, 6);
+        papel(W / 2, H * 0.55, 90, 14);
+        festejoGradas();
+        gsap.fromTo(
+          "#golTexto",
+          { opacity: 0, scale: 3, rotation: -8 },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 0.45,
+            ease: "back.out(2)",
+          },
+        );
+        gsap.to("#golTexto", {
+          opacity: 0,
+          scale: 1.3,
+          duration: 0.4,
+          delay: 1.3,
+        });
+        const s = $$("#contadorGoles span")[i];
+        s.classList.add("si");
+        gsap.fromTo(
+          s,
+          { scale: 1.8 },
+          { scale: 1, duration: 0.6, ease: "elastic.out(1, .4)" },
+        );
+        gsap.to("#ayudaPenales", { opacity: 0, duration: 0.3 });
+        escribir($("#mensajeGol"), c.goles[i]);
+        if (penal.goles >= c.goles.length)
+          gsap.delayedCall(1.6, () => {
+            for (let k = 0; k < 4; k++) gsap.delayedCall(k * 0.35, cohete);
+            gsap.to("#btnPenales", { autoAlpha: 1, duration: 0.8 });
+          });
+        else gsap.delayedCall(1.9, reiniciarTiro);
+      }
+      function reiniciarTiro() {
+        gsap.to(".cuerpo-portero", {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          duration: 0.4,
+          svgOrigin: "0 -40",
+          onComplete: () =>
+            gsap.to(".cuerpo-portero", {
+              x: 10,
+              duration: 0.6,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+            }),
+        });
+        colocarBalon();
+        gsap.fromTo(
+          balon,
+          { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" },
+        );
+        penal.tirando = false;
+      }
+      $("#btnPenales").addEventListener("click", (e) => {
+        e.stopPropagation();
+        penal.listo = false;
+        salir("#esPenales").then(escenaMar);
+      });
+
+      /* ================= 3. EL ESTADIO SE PINTA DE MORADO ================= */
+      const cM = $("#mar"),
+        xM = cM.getContext("2d");
+      const mar = {
+        activo: false,
+        luces: [],
+        listo: false,
+        x: -999,
+        y: -999,
+        presionado: false,
+      };
+      function crearMar() {
+        cM.width = W * dpr;
+        cM.height = H * dpr;
+        xM.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mar.luces = [];
+        const filas = 26;
+        for (let r = 0; r < filas; r++) {
+          const p = r / (filas - 1),
+            d = 0.35 + 0.65 * p,
+            y = H * 0.4 + Math.pow(p, 1.35) * H * 0.58;
+          const esp = 20 * d,
+            desf = ((r % 2) * esp) / 2;
+          for (let x = -esp + desf; x < W + esp; x += esp)
+            mar.luces.push({
+              x: x + rnd(-2, 2),
+              y: y + rnd(-2, 2),
+              r: 2.6 * d,
+              d,
+              on: mar.listo ? 1 : 0,
+              meta: mar.listo ? 1 : 0,
+              f: Math.random() * 6.28,
+              amarilla: Math.random() < 0.12,
+            });
+        }
+      }
+      function dibujarMar(t) {
+        xM.clearRect(0, 0, W, H);
+        xM.globalCompositeOperation = "lighter";
+        let prendidas = 0;
+        for (const l of mar.luces) {
+          if (
+            mar.presionado &&
+            Math.hypot(l.x - mar.x, l.y - mar.y) < 70 * (0.6 + l.d * 0.6)
+          )
+            l.meta = 1;
+          l.on += (l.meta - l.on) * 0.08;
+          if (l.meta) prendidas++;
+          const ola2 =
+            (mar.listo
+              ? 0.55 + 0.45 * Math.sin(t / 380 - l.x * 0.02 + l.y * 0.01)
+              : 0.75 + 0.25 * Math.sin(t / 500 + l.f)) *
+            (0.75 + audio.graves * 0.45);
+          if (l.on > 0.02) {
+            const s = l.r * 7 * (0.6 + 0.4 * ola2);
+            xM.globalAlpha = l.on * ola2;
+            xM.drawImage(
+              l.amarilla && mar.listo ? SPR.amarillo : SPR.lila,
+              l.x - s / 2,
+              l.y - s / 2,
+              s,
+              s,
+            );
+          }
+          xM.globalAlpha = 0.12 * (1 - l.on);
+          xM.fillStyle = "#fff";
+          xM.beginPath();
+          xM.arc(l.x, l.y, l.r * 0.6, 0, 6.28);
+          xM.fill();
+        }
+        xM.globalCompositeOperation = "source-over";
+        xM.globalAlpha = 1;
+        if (!mar.listo && mar.luces.length) {
+          const p = prendidas / mar.luces.length;
+          $("#barraMar div").style.width = Math.min(100, (p / 0.6) * 100) + "%";
+          if (p > 0.6) marCompleto();
+        }
+      }
+      function escenaMar() {
+        const c = CONFIG.mar;
+        ambiente("concierto");
+        gsap.to(".cancha", { opacity: 0, duration: 1.2 });
+        escenaActual = "mar";
+        paso(3);
+        mar.activo = true;
+        crearMar();
+        escribir($("#fraseMar"), c.frase);
+        $("#ayudaMar").textContent = c.ayuda;
+        partir($("#ipurple"), c.grande);
+        $("#btnMar").textContent = c.boton;
+        entrar("#esMar");
+        gsap.to("#ayudaMar", {
+          y: -5,
+          duration: 1.1,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
+      cM.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        mar.presionado = true;
+        mar.x = e.clientX;
+        mar.y = e.clientY;
+        cM.setPointerCapture(e.pointerId);
+      });
+      cM.addEventListener("pointermove", (e) => {
+        mar.x = e.clientX;
+        mar.y = e.clientY;
+        if (mar.presionado && Math.random() < 0.3)
+          chispazo(e.clientX, e.clientY, 2, ["lila"], 1.5);
+      });
+      cM.addEventListener("pointerup", () => {
+        mar.presionado = false;
+      });
+      cM.addEventListener("pointercancel", () => {
+        mar.presionado = false;
+      });
+      function marCompleto() {
+        mar.listo = true;
+        mar.presionado = false;
+        mar.luces.forEach((l) => {
+          if (!l.meta)
+            gsap.delayedCall(Math.hypot(l.x - mar.x, l.y - mar.y) / 900, () => {
+              l.meta = 1;
+            });
+        });
+        gsap.to(["#barraMar", "#ayudaMar", "#fraseMar"], {
+          opacity: 0,
+          duration: 0.5,
+        });
+        vibrar([50, 50, 120]);
+        gsap.set("#ipurple", { opacity: 1 });
+        gsap.fromTo(
+          "#ipurple .letra",
+          { opacity: 0, scale: 2.2, filter: "blur(12px)" },
+          {
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.9,
+            stagger: 0.05,
+            ease: "power3.out",
+            delay: 0.6,
+          },
+        );
+        for (let i = 0; i < 6; i++) gsap.delayedCall(1 + i * 0.45, cohete);
+        gsap.to("#btnMar", { autoAlpha: 1, duration: 0.8, delay: 2.6 });
+      }
+      $("#btnMar").addEventListener("click", (e) => {
+        e.stopPropagation();
+        salir("#esMar").then(() => {
+          mar.activo = false;
+          xM.clearRect(0, 0, W, H);
+          gsap.to(".cancha", { opacity: 1, duration: 1 });
+          escenaCartas();
+        });
+      });
+
+      /* ================= FOTOS Y VIDEO ================= */
+      // Crea el elemento para una foto/video. Las fotos giradas se dibujan
+      // en un canvas ya enderezado para que el marco tome la forma correcta.
+      function crearMedio(f, miniatura) {
+        if (f.video) {
+          const v = document.createElement("video");
+          v.src = miniatura ? f.src + "#t=0.5" : f.src;
+          v.playsInline = true;
+          v.preload = "metadata";
+          if (miniatura) v.muted = true;
+          else v.controls = true;
+          return v;
+        }
+        const img = new Image();
+        img.src = f.src;
+        img.alt = "";
+        img.draggable = false;
+        if (!f.girar) return img;
+        const c = document.createElement("canvas");
+        const pintar = () => {
+          const g = ((f.girar % 360) + 360) % 360,
+            lado = g === 90 || g === 270;
+          c.width = lado ? img.naturalHeight : img.naturalWidth;
+          c.height = lado ? img.naturalWidth : img.naturalHeight;
+          const x = c.getContext("2d");
+          x.translate(c.width / 2, c.height / 2);
+          x.rotate((g * Math.PI) / 180);
+          x.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+        };
+        img.complete && img.naturalWidth ? pintar() : (img.onload = pintar);
+        return c;
+      }
+      const visor = {
+        abierto: false,
+        lista: [],
+        pos: 0,
+        musicaPausada: false,
+      };
+      function textoDe(i) {
+        const d = CONFIG.cartas.deseos[i] || ["Recuerdo", ""];
+        return d;
+      }
+      function mostrarEnVisor(dir = 0) {
+        const marco = $("#marco");
+        const viejo = $("video", marco);
+        if (viejo) viejo.pause();
+        const i = visor.lista[visor.pos],
+          f = CONFIG.fotos[i],
+          [titulo, texto] = textoDe(i);
+        marco.innerHTML = "";
+        const m = crearMedio(f, false);
+        marco.appendChild(m);
+        $("#visorTitulo").textContent = titulo;
+        $("#visorTexto").textContent = texto;
+        $("#visorCuenta").textContent =
+          visor.lista.length > 1 ? `${visor.pos + 1} / ${visor.lista.length}` : "";
+        const varias = visor.lista.length > 1;
+        gsap.set(["#visorAnt", "#visorSig"], {
+          display: varias ? "grid" : "none",
+        });
+        // la canción se pausa mientras suena el video y regresa al terminar
+        if (f.video) {
+          if (!musica.paused) {
+            visor.musicaPausada = true;
+            gsap.to(musica, {
+              volume: 0,
+              duration: 0.4,
+              onComplete: () => musica.pause(),
+            });
+          }
+          m.play().catch(() => {});
+          m.addEventListener("ended", reanudarMusica);
+        } else reanudarMusica();
+        gsap.fromTo(
+          "#polaroid",
+          { x: dir * 80, opacity: 0, rotation: dir ? dir * 4 : rnd(-6, 6), scale: dir ? 1 : 0.6 },
+          {
+            x: 0,
+            opacity: 1,
+            rotation: rnd(-2.5, 2.5),
+            scale: 1,
+            duration: 0.55,
+            ease: "back.out(1.5)",
+          },
+        );
+      }
+      function reanudarMusica() {
+        if (!visor.musicaPausada) return;
+        visor.musicaPausada = false;
+        gsap.killTweensOf(musica);
+        musica.play().catch(() => {});
+        gsap.to(musica, { volume: audio.volumen, duration: 1.5 });
+      }
+      function abrirVisor(lista, pos = 0) {
+        visor.lista = lista;
+        visor.pos = pos;
+        visor.abierto = true;
+        gsap.to("#visor", { autoAlpha: 1, duration: 0.3 });
+        mostrarEnVisor(0);
+      }
+      function cerrarVisor() {
+        if (!visor.abierto) return;
+        visor.abierto = false;
+        const v = $("#marco video");
+        if (v) v.pause();
+        reanudarMusica();
+        if (visor.alCerrar) {
+          visor.alCerrar();
+          visor.alCerrar = null;
+        }
+        gsap.to("#visor", {
+          autoAlpha: 0,
+          duration: 0.3,
+          onComplete: () => ($("#marco").innerHTML = ""),
+        });
+      }
+      function moverVisor(d) {
+        if (!visor.abierto || visor.lista.length < 2) return;
+        visor.pos = (visor.pos + d + visor.lista.length) % visor.lista.length;
+        mostrarEnVisor(d);
+      }
+      (() => {
+        const v = $("#visor");
+        let x0 = null;
+        v.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          x0 = e.target.closest("video, .visor-btn") ? null : e.clientX;
+        });
+        v.addEventListener("pointerup", (e) => {
+          if (x0 === null) return;
+          const dx = e.clientX - x0;
+          x0 = null;
+          if (Math.abs(dx) > 50) moverVisor(dx < 0 ? 1 : -1);
+          else if (!e.target.closest(".polaroid")) cerrarVisor();
+        });
+        $("#visorCerrar").addEventListener("click", cerrarVisor);
+        $("#visorAnt").addEventListener("click", () => moverVisor(-1));
+        $("#visorSig").addEventListener("click", () => moverVisor(1));
+      })();
+
+      /* ================= 4. SIETE DESEOS ================= */
+      const corazonSVG =
+        '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.2 0 3.6 1.3 5.4 3.3 1.8-2 3.2-3.3 5.4-3.3 3.7 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+      const estrellaSVG =
+        '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+      let volteadas = 0;
+      function escenaCartas() {
+        const c = CONFIG.cartas,
+          mazo = $("#mazo");
+        ambiente("estadio");
+        escenaActual = "cartas";
+        paso(4);
+        hayGlobos = true;
+        partir($("#tituloCartas"), c.titulo);
+        $("#ayudaCartas").textContent = c.ayuda;
+        $("#btnCartas").textContent = c.boton;
+        mazo.innerHTML = "";
+        let fila2 = null;
+        c.deseos.forEach(([corto, largo], i) => {
+          const d = document.createElement("div");
+          d.className = "carta " + (i % 2 ? "a" : "m"); // alternan: morado (BTS) y amarillo (América)
+          const foto = (CONFIG.fotos || [])[i];
+          if (foto) {
+            // frente con la foto (o el video) del recuerdo
+            d.innerHTML = `<div class="cara dorso"><span>${i + 1}</span>${i % 2 ? estrellaSVG : corazonSVG}</div><div class="cara frente foto"><span class="num">${i + 1}</span><div class="etiqueta"></div></div>`;
+            const fr = $(".frente", d);
+            fr.prepend(crearMedio(foto, true));
+            if (foto.video)
+              fr.insertAdjacentHTML(
+                "beforeend",
+                '<span class="play"><svg viewBox="0 0 12 14"><path d="M0 0v14l12-7z"/></svg></span>',
+              );
+            $(".etiqueta", d).textContent = corto;
+          } else {
+            d.innerHTML = `<div class="cara dorso"><span>${i + 1}</span>${i % 2 ? estrellaSVG : corazonSVG}</div><div class="cara frente"><div><b>${i + 1}</b></div></div>`;
+            $(".frente div", d).append(corto);
+          }
+          const verFoto = () => {
+            if (!foto) return;
+            const abiertas = $$(".carta", mazo)
+              .map((k, j) => (k.dataset.volteada ? j : -1))
+              .filter((j) => j >= 0 && CONFIG.fotos[j]);
+            abrirVisor(abiertas, abiertas.indexOf(i));
+          };
+          // inclinación 3D al pasar el mouse
+          d.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            const r = d.getBoundingClientRect(),
+              nx = (e.clientX - r.left) / r.width - 0.5,
+              ny = (e.clientY - r.top) / r.height - 0.5;
+            gsap.to(d, {
+              rotationX: -ny * 22,
+              rotationY: (d.dataset.volteada ? 180 : 0) + nx * 22,
+              duration: 0.3,
+              overwrite: "auto",
+            });
+          });
+          d.addEventListener("pointerleave", () =>
+            gsap.to(d, {
+              rotationX: 0,
+              rotationY: d.dataset.volteada ? 180 : 0,
+              duration: 0.5,
+              ease: "power2.out",
+              overwrite: "auto",
+            }),
+          );
+          d.addEventListener("click", (e) => {
+            e.stopPropagation();
+            escribir($("#deseo"), largo);
+            if (d.dataset.volteada) {
+              gsap.fromTo(d, { scale: 1.08 }, { scale: 1, duration: 0.4 });
+              verFoto();
+              return;
+            }
+            gsap.delayedCall(0.75, verFoto);
+            d.dataset.volteada = 1;
+            gsap
+              .timeline()
+              .to(d, { y: -14, scale: 1.12, duration: 0.2, ease: "power2.out" })
+              .to(
+                d,
+                {
+                  rotationY: 180,
+                  rotationX: 0,
+                  duration: 0.6,
+                  ease: "back.out(1.4)",
+                  overwrite: "auto",
+                },
+                0,
+              )
+              .to(d, { y: 0, scale: 1, duration: 0.4, ease: "bounce.out" });
+            chispazo(
+              ...centro(d),
+              16,
+              i % 2 ? ["amarillo", "blanco"] : ["lila", "rosa"],
+            );
+            vibrar(15);
+            if (++volteadas === 1)
+              gsap.to("#ayudaCartas", { opacity: 0, duration: 0.4 });
+            if (volteadas === c.deseos.length) {
+              const festejo = () => {
+                papel(W / 2, H * 0.45, 80, 12);
+                gsap.to("#btnCartas", { autoAlpha: 1, duration: 0.8 });
+              };
+              // si se abre la foto, el festejo espera a que se cierre
+              if (foto) visor.alCerrar = () => gsap.delayedCall(0.4, festejo);
+              else gsap.delayedCall(1.2, festejo);
+            }
+          });
+          if (i < 4) mazo.appendChild(d);
+          else {
+            if (!fila2) {
+              fila2 = document.createElement("div");
+              fila2.className = "fila2";
+              mazo.appendChild(fila2);
+            }
+            fila2.appendChild(d);
+          }
+        });
+        entrar("#esCartas");
+        gsap.fromTo(
+          ".carta",
+          { y: 200, rotation: () => rnd(-40, 40), opacity: 0 },
+          {
+            y: 0,
+            rotation: () => rnd(-4, 4),
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: "back.out(1.4)",
+            delay: 0.3,
+          },
+        );
+      }
+      $("#btnCartas").addEventListener("click", (e) => {
+        e.stopPropagation();
+        salir("#esCartas").then(escenaTrofeo);
+      });
+
+      /* ================= 5. TROFEO Y FINAL ================= */
+      const levantar = { v: 0, tween: null, listo: false };
+      function escenaTrofeo() {
+        const c = CONFIG.trofeo;
+        quitarGlobos();
+        escenaActual = "trofeo";
+        paso(5);
+        partir($("#tituloTrofeo"), c.titulo);
+        $("#ayudaTrofeo").textContent = c.ayuda;
+        $(".trofeo .placa").textContent = c.placa;
+        entrar("#esTrofeo");
+        gsap.fromTo(
+          "#trofeo",
+          { scale: 0.4, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 1,
+            ease: "back.out(1.8)",
+            delay: 0.2,
+          },
+        );
+      }
+      function renderTrofeo() {
+        $("#barraTrofeo div").style.width = levantar.v * 100 + "%";
+        gsap.set("#trofeo", {
+          y: -levantar.v * 40,
+          x: (Math.random() - 0.5) * 4 * levantar.v,
+          filter: `drop-shadow(0 0 ${10 + levantar.v * 30}px rgba(${levantar.v > 0.5 ? "155,93,229" : "255,210,0"},${0.3 + levantar.v * 0.6}))`,
+        });
+        if (levantar.tween && Math.random() < levantar.v * 0.4)
+          chispazo(
+            ...centro($("#trofeo")),
+            2,
+            ["amarillo", "lila", "blanco"],
+            3,
+          );
+      }
+      $("#trofeo").addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        if (levantar.listo) {
+          // ya es campeona: cada toque a la copa es una explosión de festejo
+          const [x, y] = centro($("#trofeo"));
+          papel(x, y - 40, 40, 12);
+          chispazo(x, y - 40, 30, ["amarillo", "lila", "blanco"], 5);
+          gsap.fromTo(
+            "#trofeo",
+            { scale: 1.2 },
+            { scale: 1.1, duration: 0.5, ease: "elastic.out(1, .4)" },
+          );
+          vibrar(20);
+          return;
+        }
+        $("#trofeo").setPointerCapture(e.pointerId);
+        levantar.tween && levantar.tween.kill();
+        levantar.tween = gsap.to(levantar, {
+          v: 1,
+          duration: (1 - levantar.v) * 2.2,
+          ease: "none",
+          onUpdate: renderTrofeo,
+          onComplete: campeona,
+        });
+        vibrar(15);
+      });
+      const soltarTrofeo = () => {
+        if (levantar.listo || !levantar.tween) return;
+        levantar.tween.kill();
+        levantar.tween = null;
+        gsap.to(levantar, {
+          v: 0,
+          duration: levantar.v * 0.8 + 0.1,
+          onUpdate: renderTrofeo,
+        });
+      };
+      $("#trofeo").addEventListener("pointerup", soltarTrofeo);
+      $("#trofeo").addEventListener("pointercancel", soltarTrofeo);
+      function campeona() {
+        const c = CONFIG.trofeo;
+        levantar.listo = true;
+        levantar.tween = null;
+        escenaActual = "final";
+        $$("#pasos i").forEach((p) => (p.className = "hecho"));
+        if (!musica.muted)
+          gsap.to(musica, {
+            volume: Math.min(1, audio.volumen + 0.2),
+            duration: 2,
+          });
+        gsap.to(["#barraTrofeo", "#ayudaTrofeo", "#tituloTrofeo"], {
+          opacity: 0,
+          duration: 0.4,
+        });
+        gsap
+          .timeline()
+          .to("#trofeo", {
+            y: -60,
+            scale: 1.1,
+            rotation: -6,
+            duration: 0.4,
+            ease: "back.out(2)",
+          })
+          .to("#trofeo", {
+            rotation: 6,
+            duration: 0.25,
+            repeat: 5,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+        gsap.to(".rayos", { opacity: 1, duration: 0.8 });
+        gsap.to(".rayos", {
+          rotation: 360,
+          duration: 30,
+          repeat: -1,
+          ease: "none",
+        });
+        sacudir(16);
+        vibrar([80, 50, 80, 50, 200]);
+        festejoGradas();
+        // la afición alterna entre amarillo y morado
+        (function alternar() {
+          aficion.morada = !aficion.morada;
+          gsap.delayedCall(1.6, alternar);
+        })();
+        const letras = partir($("#campeona"), c.campeona);
+        gsap.set("#campeona", { opacity: 1 });
+        gsap.fromTo(
+          letras,
+          { opacity: 0, scale: 3, y: -20 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: "back.out(2)",
+            delay: 0.3,
+          },
+        );
+        $("#fraseFinal").textContent = c.frase;
+        $("#firmaFinal").textContent = c.firma;
+        gsap.to("#fraseFinal", { opacity: 1, duration: 0.8, delay: 1.2 });
+        gsap.to("#firmaFinal", { opacity: 1, duration: 0.8, delay: 1.6 });
+        gsap.to("#btnRepetir", { autoAlpha: 1, duration: 0.8, delay: 2.2 });
+        if ((CONFIG.fotos || []).length)
+          gsap.to("#btnRecuerdos", { autoAlpha: 1, duration: 0.8, delay: 2 });
+        papel(W / 2, H * 0.5, 150, 16);
+        hayGlobos = true;
+        (function lluvia() {
+          lluviaPapel(12);
+          gsap.delayedCall(0.7, lluvia);
+        })();
+        (function fuegos() {
+          cohete();
+          gsap.delayedCall(rnd(0.5, 1.1), fuegos);
+        })();
+      }
+      $("#btnRecuerdos").addEventListener("click", (e) => {
+        e.stopPropagation();
+        abrirVisor(CONFIG.fotos.map((_, i) => i), 0);
+      });
+      $("#btnRepetir").addEventListener("click", (e) => {
+        e.stopPropagation();
+        gsap.to("body", {
+          opacity: 0,
+          duration: 0.8,
+          onComplete: () => location.reload(),
+        });
+      });
+
+      /* ================= INTERFAZ Y ARRANQUE ================= */
+      // Teclado: Enter/Espacio = botón de la escena, M = silenciar, P = pausa
+      addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "m") return alternarMute();
+        if (visor.abierto) {
+          if (k === "escape") cerrarVisor();
+          else if (k === "arrowright") moverVisor(1);
+          else if (k === "arrowleft") moverVisor(-1);
+          return;
+        }
+        if (k === "p" && escenaActual !== "intro") return alternarPlay();
+        if (k === "f") return $("#btnPantalla").click();
+        if (k !== "enter" && k !== " ") return;
+        e.preventDefault();
+        const ahora = performance.now();
+        if (e.repeat || ahora - (window._ultTecla || 0) < 1200) return;
+        window._ultTecla = ahora;
+        const visible = (el) => {
+          const cs = getComputedStyle(el);
+          return cs.visibility === "visible" && +cs.opacity > 0.5;
+        };
+        const escena = $$(".escena").find(visible);
+        const b = escena && $$(".btn:not(.btn-mini)", escena).find(visible);
+        b && b.click();
+      });
+      $("#btnPantalla").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!document.fullscreenElement)
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.();
+      });
+      addEventListener("resize", ajustar);
+      ajustar();
+      requestAnimationFrame(bucle);
+      gsap.fromTo(
+        ".h1",
+        { rotation: -25 },
+        {
+          rotation: 15,
+          duration: 6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        },
+      );
+      gsap.fromTo(
+        ".h2",
+        { rotation: 25 },
+        {
+          rotation: -15,
+          duration: 7,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        },
+      );
+      gsap.to(".reflector", {
+        opacity: 0.75,
+        duration: 2.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        stagger: 0.8,
+      });
+      portada();
+      gsap.delayedCall(1.5, globo);
+    </script>
+  </body>
+</html>
